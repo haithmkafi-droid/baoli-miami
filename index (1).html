@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÂOLI Miami — The Art of Celebrating Life</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg-light: #111111;
+            --bg-card: #0f0f0f;
+            --white: #ffffff;
+            --cream: #e8e2d6;
+            --cream-muted: rgba(232,226,214,0.55);
+            --gold: #C9A96E;
+            --gold-dim: rgba(201,169,110,0.4);
+            --green: #0D3B2E;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Tenor Sans', sans-serif;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--bg);
+        }
+
+        html::-webkit-scrollbar { width: 4px; }
+        html::-webkit-scrollbar-track { background: transparent; }
+        html::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== LOADER ========== */
+        .loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #ffffff;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .loader-logo {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.8em;
+            color: var(--bg);
+        }
+
+        .loader-line {
+            width: 80px;
+            height: 1px;
+            background: var(--bg);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        /* ========== NAV ========== */
+        .nav {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 1.8rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 9999;
+            transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        .nav.scrolled {
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 0.5em;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 10001;
+        }
+
+        .mobile-menu-btn span {
+            width: 22px; height: 1px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) { transform: rotate(45deg) translateY(4.2px); }
+        .mobile-menu-btn.active span:nth-child(2) { opacity: 0; }
+        .mobile-menu-btn.active span:nth-child(3) { transform: rotate(-45deg) translateY(-4.2px); }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.35);
+            transform: scale(1.1);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.15em;
+            color: var(--white);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .hero-sub {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            letter-spacing: 0.6em;
+            text-transform: uppercase;
+            color: var(--cream);
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            opacity: 0;
+        }
+
+        .hero-scroll span {
+            font-size: 0.5rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .hero-scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(1); }
+            50% { opacity: 1; transform: scaleY(1.2); }
+        }
+
+        /* ========== QUEST SECTION ========== */
+        .quest {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .quest-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 120%;
+            background: url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.3);
+        }
+
+        .quest-text {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-body);
+            font-size: clamp(0.9rem, 2vw, 1.3rem);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* ========== STATS ========== */
+        .stats {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item { opacity: 0; transform: translateY(30px); }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-label {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .stats-image {
+            margin-top: 6rem;
+            width: 100%;
+            height: 50vh;
+            background: url('https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.5);
+            opacity: 0;
+        }
+
+        /* ========== CULTURAL EXPERIENCE ========== */
+        .cultural {
+            padding: 10rem 3rem;
+            display: flex;
+            gap: 5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .cultural-text {
+            flex: 0 0 40%;
+            opacity: 0;
+            transform: translateX(-60px);
+        }
+
+        .cultural-heading {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 500;
+            text-transform: uppercase;
+            line-height: 1.3;
+            color: var(--white);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        .cultural-body {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            line-height: 2;
+            color: var(--cream-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .cultural-images {
+            flex: 0 0 55%;
+            position: relative;
+            height: 500px;
+            opacity: 0;
+            transform: translateX(60px);
+        }
+
+        .cultural-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        .cultural-img.active { opacity: 1; }
+
+        /* ========== EXCEPTIONAL FLAVORS ========== */
+        .flavors {
+            padding: 8rem 3rem 10rem;
+            position: relative;
+        }
+
+        .flavors-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .flavors-label {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .flavors-label::before,
+        .flavors-label::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold-dim);
+        }
+
+        .flavors-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--white);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .flavors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 8rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .flavors-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .flavors-col:nth-child(2) {
+            margin-top: 6rem;
+        }
+
+        .flavor-card {
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .flavor-card.from-left { transform: translateX(-60px); }
+        .flavor-card.from-right { transform: translateX(60px); }
+
+        .flavor-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 2px;
+            transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+            display: block;
+        }
+
+        .flavor-card:hover .flavor-img {
+            transform: scale(1.05);
+        }
+
+        .flavor-name {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* ========== BOLD CRAFTSMANSHIP ========== */
+        .craftsmanship {
+            position: relative;
+        }
+
+        .craft-image {
+            width: 100%;
+            height: 50vh;
+            min-height: 350px;
+            overflow: hidden;
+        }
+
+        .craft-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5);
+        }
+
+        .craft-text {
+            padding: 6rem 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .craft-heading {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
+            font-weight: 500;
+            text-transform: uppercase;
+            line-height: 1.3;
+            color: var(--white);
+            margin-bottom: 2rem;
+            letter-spacing: 0.03em;
+        }
+
+        .craft-heading .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .craft-body {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            line-height: 2;
+            color: var(--cream-muted);
+            max-width: 600px;
+            opacity: 0;
+        }
+
+        /* ========== UNIQUE EXPERIENCE GRID ========== */
+        .unique {
+            padding: 8rem 0;
+        }
+
+        .unique-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
+        }
+
+        .unique-title {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .unique-desc {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: var(--cream-muted);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+            opacity: 0;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0;
+            position: relative;
+        }
+
+        .photo-grid-row {
+            display: contents;
+        }
+
+        .grid-cell {
+            aspect-ratio: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .grid-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+            filter: brightness(0.6);
+        }
+
+        .grid-cell:hover img {
+            transform: scale(1.08);
+            filter: brightness(0.8);
+        }
+
+        .grid-center-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .grid-center-btn a {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 0.8rem 2rem;
+            transition: all 0.3s;
+            background: rgba(10,10,10,0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .grid-center-btn a:hover {
+            background: var(--white);
+            color: var(--bg);
+            border-color: var(--white);
+        }
+
+        /* ========== EXQUISITE FLAVORS ========== */
+        .exquisite {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exquisite-title {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .exquisite-sub {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--cream-muted);
+            max-width: 400px;
+            text-align: center;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .exquisite-btn {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.7rem 2rem;
+            transition: all 0.3s;
+            margin-bottom: 4rem;
+            opacity: 0;
+        }
+
+        .exquisite-btn:hover {
+            background: var(--white);
+            color: var(--bg);
+        }
+
+        .floating-dish {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            animation: dishFloat 3s ease-in-out infinite;
+        }
+
+        .floating-dish img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        @keyframes dishFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .particle {
+            position: absolute;
+            width: var(--size, 3px);
+            height: var(--size, 3px);
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: particleFloat var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+            50% { transform: translate(var(--tx, 10px), var(--ty, -15px)); opacity: 0.8; }
+        }
+
+        /* ========== CRAFTED TO PERFECTION ========== */
+        .perfection {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 8rem 2rem;
+        }
+
+        .perfection-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .perfection-title {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .perfection-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 2rem;
+            transform: scaleX(0);
+        }
+
+        .perfection-desc {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--cream-muted);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+            text-align: center;
+            opacity: 0;
+        }
+
+        .perfection-image {
+            flex: 1;
+            min-height: 400px;
+            margin-top: 2rem;
+            overflow: hidden;
+            clip-path: inset(100% 0 0 0);
+        }
+
+        .perfection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 400px;
+        }
+
+        /* ========== INTERACTIVE MENU ========== */
+        .menu-section {
+            padding: 8rem 0;
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .menu-sidebar {
+            flex: 0 0 220px;
+            padding: 2rem 2rem 2rem 3rem;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .menu-sidebar-label {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-categories {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .menu-cat-btn {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .menu-cat-btn:hover { color: rgba(255,255,255,0.7); }
+
+        .menu-cat-btn.active {
+            background: rgba(255,255,255,0.08);
+            color: var(--cream);
+        }
+
+        .menu-content {
+            flex: 1;
+            padding: 0 3rem;
+        }
+
+        .menu-category-section {
+            margin-bottom: 4rem;
+        }
+
+        .menu-cat-title {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .menu-item-row {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: background 0.3s;
+        }
+
+        .menu-item-row:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .menu-item-thumb {
+            width: 55px;
+            height: 55px;
+            border-radius: 4px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .menu-item-info { flex: 1; }
+
+        .menu-item-name {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.05em;
+        }
+
+        .menu-item-desc {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            color: var(--cream-muted);
+            line-height: 1.5;
+        }
+
+        .menu-item-price {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--white);
+            flex-shrink: 0;
+            min-width: 50px;
+            text-align: right;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.15) blur(3px);
+        }
+
+        .testimonials-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 650px;
+            padding: 3rem;
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-label {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-slides {
+            position: relative;
+            min-height: 200px;
+        }
+
+        .testimonial-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .testimonial-slide.active { opacity: 1; position: relative; }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-style: italic;
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-role {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            color: var(--gold-dim);
+            letter-spacing: 0.15em;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2.5rem;
+        }
+
+        .testimonial-nav button {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white);
+            width: 40px; height: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .testimonial-nav button:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ========== SERVICE CTA ========== */
+        .service {
+            position: relative;
+            height: 100vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .service-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1920&q=80') center/cover no-repeat;
+            filter: brightness(0.25);
+        }
+
+        .service-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .service-label {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+        }
+
+        .service-heading {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--white);
+            letter-spacing: 0.08em;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* ========== CONTACT FORM ========== */
+        .contact {
+            padding: 8rem 2rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-label {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            color: var(--white);
+            background: rgba(255,255,255,0.02);
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding: 1.2rem 0;
+            outline: none;
+            transition: border-color 0.3s;
+            letter-spacing: 0.05em;
+            border-radius: 0;
+            width: 100%;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255,255,255,0.25);
+            letter-spacing: 0.1em;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-bottom-color: var(--gold);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contact-submit {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--white);
+            background: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 1rem;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .contact-submit:hover {
+            background: var(--white);
+            color: var(--bg);
+            border-color: var(--white);
+        }
+
+        /* ========== LOCATIONS ========== */
+        .locations {
+            position: relative;
+        }
+
+        .locations-image {
+            width: 100%;
+            height: 50vh;
+            min-height: 350px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .locations-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4);
+        }
+
+        .locations-overlay-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            letter-spacing: 0.6em;
+            text-transform: uppercase;
+            color: var(--white);
+            z-index: 2;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 5rem 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .location-item {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        .location-city {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+
+        .location-addr {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            color: var(--cream-muted);
+            line-height: 2;
+            letter-spacing: 0.05em;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .footer-contacts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .footer-contact-label {
+            font-family: var(--font-body);
+            font-size: 0.5rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-contact-value {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            color: var(--cream-muted);
+        }
+
+        .footer-contact-value a {
+            color: var(--cream-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-contact-value a:hover { color: var(--gold); }
+
+        .footer-image {
+            width: 100%;
+            height: 300px;
+            margin: 3rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .footer-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3);
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: rgba(255,255,255,0.03);
+            margin: 2rem 0;
+            user-select: none;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-nav a {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover { color: var(--gold); }
+
+        .footer-copy {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            color: rgba(255,255,255,0.2);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-venues {
+            font-family: var(--font-body);
+            font-size: 0.5rem;
+            color: rgba(255,255,255,0.15);
+            letter-spacing: 0.2em;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .cultural {
+                flex-direction: column;
+                padding: 6rem 2rem;
+                gap: 3rem;
+            }
+            .cultural-text, .cultural-images {
+                flex: none;
+                width: 100%;
+            }
+            .cultural-images { height: 400px; }
+            .flavors-grid { gap: 0 4rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+            .menu-section { flex-direction: column; padding: 4rem 2rem; }
+            .menu-sidebar {
+                position: static;
+                flex: none;
+                padding: 0 0 2rem;
+            }
+            .menu-categories {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            .menu-content { padding: 0; }
+            .locations-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav { padding: 1.2rem 1.5rem; }
+            .nav-links { display: none; }
+            .nav-links.active {
+                display: flex;
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100vh;
+                background: rgba(10,10,10,0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+            }
+            .nav-links.active a { font-size: 1rem; color: var(--white); }
+            .mobile-menu-btn { display: flex; }
+            .flavors-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .flavors-col:nth-child(2) { margin-top: 0; }
+            .photo-grid { grid-template-columns: repeat(3, 1fr); }
+            .floating-dish { width: 250px; height: 250px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-contacts { grid-template-columns: 1fr; }
+            .locations-grid { grid-template-columns: 1fr; text-align: center; }
+            .events-grid-resp { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .photo-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-title { letter-spacing: 0.08em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">BÂOLI</div>
+        <div class="loader-line" id="loaderLine"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">BÂOLI</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#menu-section">Menu</a></li>
+            <li><a href="#cultural">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu-btn" id="mobileBtn">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">BÂOLI</h1>
+            <p class="hero-sub" id="heroSub">The Art of Celebrating Life</p>
+        </div>
+        <div class="hero-scroll" id="heroScroll">
+            <span>Scroll</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- QUEST -->
+    <section class="quest" id="quest">
+        <div class="quest-bg" id="questBg"></div>
+        <p class="quest-text" id="questText">A Quest to Excellence</p>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" id="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" data-target="1999">0</div>
+                <div class="stat-label">Founded in Cannes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="4">0</div>
+                <div class="stat-label">Global Venues</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="450">0</div>
+                <div class="stat-label">Guests Capacity</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-target="25">0</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+        </div>
+        <div class="stats-image" id="statsImg"></div>
+    </section>
+
+    <!-- CULTURAL EXPERIENCE -->
+    <section class="cultural" id="cultural">
+        <div class="cultural-text" id="culturalText">
+            <h2 class="cultural-heading">BÂOLI ISN'T JUST ABOUT FOOD — IT'S A CULTURAL EXPERIENCE</h2>
+            <p class="cultural-body">Dining here is a ritual. It is the convergence of history, art, and the shared human experience of breaking bread. Born on the French Riviera in 1999, BÂOLI invites you to slow down, to savor, and to connect — not just with the flavors on your plate, but with the moment itself. Where Mediterranean soul meets Southeast Asian fire, every evening becomes a celebration.</p>
+        </div>
+        <div class="cultural-images" id="culturalImages">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" class="cultural-img active" alt="Dining Room">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb51f3a?w=800&q=80" class="cultural-img" alt="Table Setting">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80" class="cultural-img" alt="Plated Dish">
+        </div>
+    </section>
+
+    <!-- EXCEPTIONAL FLAVORS -->
+    <section class="flavors" id="flavors">
+        <div class="flavors-header">
+            <div class="flavors-label" id="flavorsLabel">The Menu</div>
+            <h2 class="flavors-title" id="flavorsTitle">Exceptional Flavors</h2>
+        </div>
+        <div class="flavors-grid">
+            <div class="flavors-col">
+                <div class="flavor-card from-left">
+                    <div style="overflow:hidden;border-radius:2px;">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" class="flavor-img" alt="Crispy Tuna Rice">
+                    </div>
+                    <p class="flavor-name">Crispy Tuna Rice</p>
+                </div>
+                <div class="flavor-card from-left">
+                    <div style="overflow:hidden;border-radius:2px;">
+                        <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600&q=80" class="flavor-img" alt="Balinese King Prawns">
+                    </div>
+                    <p class="flavor-name">Balinese King Prawns</p>
+                </div>
+            </div>
+            <div class="flavors-col">
+                <div class="flavor-card from-right">
+                    <div style="overflow:hidden;border-radius:2px;">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" class="flavor-img" alt="Black Truffle Wagyu">
+                    </div>
+                    <p class="flavor-name">Black Truffle Wagyu</p>
+                </div>
+                <div class="flavor-card from-right">
+                    <div style="overflow:hidden;border-radius:2px;">
+                        <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=80" class="flavor-img" alt="Dragon Roll Platter">
+                    </div>
+                    <p class="flavor-name">Dragon Roll Platter</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOLD CRAFTSMANSHIP -->
+    <section class="craftsmanship" id="craftsmanship">
+        <div class="craft-image">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1920&q=80" alt="Food Art">
+        </div>
+        <div class="craft-text">
+            <h2 class="craft-heading" id="craftHeading">
+                <span class="word">BOLD,</span> <span class="word">UNIQUE,</span> <span class="word">AND</span> <span class="word">UNMATCHED</span> <span class="word">CULINARY</span> <span class="word">CRAFTSMANSHIP</span>
+            </h2>
+            <p class="craft-body" id="craftBody">Every plate that leaves our kitchen is a testament to the philosophy that great cuisine is both an art and a discipline. Our chefs draw inspiration from the Mediterranean coastline and the vibrant markets of Southeast Asia, creating dishes that are bold in flavor yet refined in presentation.</p>
+        </div>
+    </section>
+
+    <!-- UNIQUE EXPERIENCE GRID -->
+    <section class="unique" id="unique">
+        <div class="unique-header">
+            <h2 class="unique-title" id="uniqueTitle">A Unique Experience</h2>
+            <p class="unique-desc" id="uniqueDesc">An atmosphere where culinary mastery meets the energy of Miami nights.</p>
+        </div>
+        <div class="photo-grid" id="photoGrid">
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb51f3a?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=70" alt=""></div>
+            <div class="grid-cell"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=70" alt=""></div>
+            <div class="grid-center-btn">
+                <a href="#menu-section">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXQUISITE FLAVORS -->
+    <section class="exquisite" id="exquisite">
+        <h2 class="exquisite-title" id="exquisiteTitle">Exquisite Flavors</h2>
+        <p class="exquisite-sub" id="exquisiteSub">Each dish is a story told through carefully selected ingredients, bold techniques, and an unwavering commitment to perfection.</p>
+        <a href="#menu-section" class="exquisite-btn" id="exquisiteBtn">Learn More</a>
+        <div class="floating-dish" id="floatingDish">
+            <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=80" alt="Signature Dish">
+            <div class="particle" style="top:10%;left:5%;--size:3px;--dur:3.5s;--delay:0s;--tx:8px;--ty:-12px;"></div>
+            <div class="particle" style="top:5%;right:15%;--size:2px;--dur:4s;--delay:0.5s;--tx:-10px;--ty:-8px;"></div>
+            <div class="particle" style="bottom:15%;left:10%;--size:4px;--dur:3s;--delay:1s;--tx:12px;--ty:10px;"></div>
+            <div class="particle" style="top:30%;right:5%;--size:2px;--dur:3.8s;--delay:0.3s;--tx:-15px;--ty:-5px;"></div>
+            <div class="particle" style="bottom:5%;right:20%;--size:3px;--dur:4.2s;--delay:0.8s;--tx:5px;--ty:15px;"></div>
+            <div class="particle" style="top:50%;left:0%;--size:2px;--dur:3.2s;--delay:1.2s;--tx:10px;--ty:-10px;"></div>
+            <div class="particle" style="top:15%;left:50%;--size:3px;--dur:3.6s;--delay:0.2s;--tx:-8px;--ty:-18px;"></div>
+            <div class="particle" style="bottom:25%;left:80%;--size:2px;--dur:4.5s;--delay:0.7s;--tx:12px;--ty:8px;"></div>
+            <div class="particle" style="top:70%;left:15%;--size:4px;--dur:3.3s;--delay:1.5s;--tx:-5px;--ty:12px;"></div>
+            <div class="particle" style="top:40%;right:0%;--size:2px;--dur:3.9s;--delay:0.4s;--tx:-12px;--ty:-10px;"></div>
+            <div class="particle" style="bottom:10%;left:40%;--size:3px;--dur:4.1s;--delay:0.9s;--tx:8px;--ty:15px;"></div>
+            <div class="particle" style="top:20%;left:85%;--size:2px;--dur:3.4s;--delay:1.1s;--tx:-10px;--ty:-12px;"></div>
+            <div class="particle" style="bottom:35%;right:10%;--size:3px;--dur:3.7s;--delay:0.6s;--tx:15px;--ty:5px;"></div>
+            <div class="particle" style="top:60%;left:5%;--size:2px;--dur:4.3s;--delay:1.3s;--tx:8px;--ty:-8px;"></div>
+            <div class="particle" style="top:8%;left:30%;--size:4px;--dur:3.1s;--delay:0.1s;--tx:-5px;--ty:-15px;"></div>
+            <div class="particle" style="bottom:40%;left:90%;--size:2px;--dur:4.4s;--delay:0.85s;--tx:-12px;--ty:10px;"></div>
+            <div class="particle" style="top:75%;right:30%;--size:3px;--dur:3.5s;--delay:1.4s;--tx:10px;--ty:8px;"></div>
+            <div class="particle" style="top:3%;right:40%;--size:2px;--dur:3.8s;--delay:0.35s;--tx:-8px;--ty:-10px;"></div>
+            <div class="particle" style="bottom:20%;left:60%;--size:3px;--dur:4.0s;--delay:0.65s;--tx:5px;--ty:12px;"></div>
+            <div class="particle" style="top:45%;left:95%;--size:2px;--dur:3.3s;--delay:1.15s;--tx:-15px;--ty:-5px;"></div>
+        </div>
+    </section>
+
+    <!-- CRAFTED TO PERFECTION -->
+    <section class="perfection" id="perfection">
+        <div class="perfection-header">
+            <h2 class="perfection-title">Crafted to Perfection</h2>
+            <div class="perfection-line" id="perfLine"></div>
+            <p class="perfection-desc">The art of culinary mastery lies not just in technique, but in the reverence for each ingredient and the story it carries from earth to plate.</p>
+        </div>
+        <div class="perfection-image" id="perfImage">
+            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1920&q=80" alt="Perfection">
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MENU -->
+    <section class="menu-section" id="menu-section">
+        <div class="menu-sidebar">
+            <div class="menu-sidebar-label">Menu</div>
+            <ul class="menu-categories" id="menuCategories">
+                <li><button class="menu-cat-btn active" data-cat="mediterranean">Mediterranean</button></li>
+                <li><button class="menu-cat-btn" data-cat="southeast-asian">Southeast Asian</button></li>
+                <li><button class="menu-cat-btn" data-cat="cocktails">Cocktails</button></li>
+                <li><button class="menu-cat-btn" data-cat="desserts">Desserts</button></li>
+            </ul>
+        </div>
+        <div class="menu-content" id="menuContent">
+            <!-- MEDITERRANEAN -->
+            <div class="menu-category-section" id="cat-mediterranean">
+                <h3 class="menu-cat-title">Mediterranean</h3>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Crispy Tuna Rice</div>
+                        <div class="menu-item-desc">Sushi rice, spicy tuna, crispy shallots, sriracha aioli</div>
+                    </div>
+                    <div class="menu-item-price">$28</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Black Truffle Wagyu</div>
+                        <div class="menu-item-desc">A5 wagyu, black truffle shavings, demi-glace, potato purée</div>
+                    </div>
+                    <div class="menu-item-price">$65</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Burrata Caprese</div>
+                        <div class="menu-item-desc">Fresh burrata, heirloom tomatoes, basil, aged balsamic</div>
+                    </div>
+                    <div class="menu-item-price">$24</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Grilled Mediterranean Sea Bass</div>
+                        <div class="menu-item-desc">Whole sea bass, herb crust, lemon, olive tapenade</div>
+                    </div>
+                    <div class="menu-item-price">$52</div>
+                </div>
+            </div>
+
+            <!-- SOUTHEAST ASIAN -->
+            <div class="menu-category-section" id="cat-southeast-asian">
+                <h3 class="menu-cat-title">Southeast Asian</h3>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Balinese King Prawns</div>
+                        <div class="menu-item-desc">Coconut curry, lemongrass, kaffir lime, jasmine rice</div>
+                    </div>
+                    <div class="menu-item-price">$42</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Dragon Roll Platter</div>
+                        <div class="menu-item-desc">Tempura shrimp, avocado, spicy tuna, tobiko, eel sauce</div>
+                    </div>
+                    <div class="menu-item-price">$38</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Miso Black Cod</div>
+                        <div class="menu-item-desc">Sake-miso marinated, baby bok choy, pickled ginger</div>
+                    </div>
+                    <div class="menu-item-price">$48</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">King Crab California</div>
+                        <div class="menu-item-desc">Alaskan king crab, avocado, cucumber, tobiko</div>
+                    </div>
+                    <div class="menu-item-price">$36</div>
+                </div>
+            </div>
+
+            <!-- COCKTAILS -->
+            <div class="menu-category-section" id="cat-cocktails">
+                <h3 class="menu-cat-title">Cocktails</h3>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">French 75 Miami</div>
+                        <div class="menu-item-desc">Cognac, champagne, fresh citrus, sugar cube</div>
+                    </div>
+                    <div class="menu-item-price">$22</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Lychee Martini</div>
+                        <div class="menu-item-desc">Grey Goose, lychee liqueur, elderflower, lime</div>
+                    </div>
+                    <div class="menu-item-price">$19</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Riviera Sunset</div>
+                        <div class="menu-item-desc">Aperol, prosecco, blood orange, rosemary</div>
+                    </div>
+                    <div class="menu-item-price">$20</div>
+                </div>
+            </div>
+
+            <!-- DESSERTS -->
+            <div class="menu-category-section" id="cat-desserts">
+                <h3 class="menu-cat-title">Desserts</h3>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Matcha Tiramisu</div>
+                        <div class="menu-item-desc">Japanese matcha, mascarpone cream, ladyfingers</div>
+                    </div>
+                    <div class="menu-item-price">$16</div>
+                </div>
+                <div class="menu-item-row">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=120&q=70" class="menu-item-thumb" alt="">
+                    <div class="menu-item-info">
+                        <div class="menu-item-name">Dark Chocolate Sphere</div>
+                        <div class="menu-item-desc">Valrhona chocolate, passion fruit center, gold leaf</div>
+                    </div>
+                    <div class="menu-item-price">$18</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-bg"></div>
+        <div class="testimonials-content">
+            <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+            <div class="testimonial-label">Words of Love</div>
+            <div class="testimonial-slides" id="testimonialSlides">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-quote">"BÂOLI has an elegance that's rare to find. The flavors were bold yet beautifully balanced, and the service felt intuitive rather than performative."</p>
+                    <div class="testimonial-author">Sofia M.</div>
+                    <div class="testimonial-role">Miami Resident</div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-quote">"Dining at BÂOLI felt like stepping into a carefully composed story. From the first course to the final plate, every detail was thoughtful and refined."</p>
+                    <div class="testimonial-author">James R.</div>
+                    <div class="testimonial-role">New York</div>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-quote">"The garden terrace under the stars, the music, the Balinese prawns — an evening I keep returning to in memory."</p>
+                    <div class="testimonial-author">Aanya K.</div>
+                    <div class="testimonial-role">Dubai</div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <button id="prevTestimonial">←</button>
+                <button id="nextTestimonial">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE -->
+    <section class="service" id="service">
+        <div class="service-bg"></div>
+        <div class="service-content">
+            <p class="service-label" id="serviceLabel">Contact Us</p>
+            <h2 class="service-heading" id="serviceHeading">We're at Your Service</h2>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact" id="contact">
+        <div class="contact-label">Get in Touch</div>
+        <form class="contact-form" onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="tel" placeholder="Phone">
+            <textarea placeholder="Message" rows="4"></textarea>
+            <button type="submit" class="contact-submit">Send</button>
+        </form>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section class="locations" id="locations">
+        <div class="locations-image">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80" alt="Interior">
+            <div class="locations-overlay-text">Locations</div>
+        </div>
+        <div class="locations-grid">
+            <div class="location-item">
+                <div class="location-city">Miami</div>
+                <div class="location-addr">1906 Collins Ave<br>Miami Beach, FL 33139</div>
+            </div>
+            <div class="location-item">
+                <div class="location-city">Cannes</div>
+                <div class="location-addr">Port Canto<br>Boulevard de la Croisette</div>
+            </div>
+            <div class="location-item">
+                <div class="location-city">Dubai</div>
+                <div class="location-addr">Downtown Dubai<br>Burj Khalifa District</div>
+            </div>
+            <div class="location-item">
+                <div class="location-city">Cannes Beach</div>
+                <div class="location-addr">Plage du Palm Beach<br>Cannes, France</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-contacts">
+            <div>
+                <div class="footer-contact-label">General Inquiries</div>
+                <div class="footer-contact-value"><a href="mailto:reservations@baolimiami.com">reservations@baolimiami.com</a></div>
+            </div>
+            <div>
+                <div class="footer-contact-label">Reservations</div>
+                <div class="footer-contact-value"><a href="mailto:reservations@baolimiami.com">reservations@baolimiami.com</a></div>
+            </div>
+            <div>
+                <div class="footer-contact-label">Phone</div>
+                <div class="footer-contact-value"><a href="tel:+13056748822">(305) 674-8822</a></div>
+            </div>
+        </div>
+        <div class="footer-image">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920&q=80" alt="Interior">
+        </div>
+        <div class="footer-brand">BÂOLI</div>
+        <nav class="footer-nav">
+            <a href="#menu-section">Menu</a>
+            <a href="#cultural">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <p class="footer-copy">© 2025 BÂOLI Group. All rights reserved.</p>
+        <p class="footer-venues">Miami · Cannes · Dubai · Cannes Beach</p>
+    </footer>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Lenis -->
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <script>
+    (function() {
+        'use strict';
+
+        // ========== LENIS SMOOTH SCROLL ==========
+        const lenis = new Lenis({
+            lerp: 0.1,
+            duration: 1.2,
+            smoothWheel: true
+        });
+
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ========== LOADER ==========
+        const loader = document.getElementById('loader');
+        const loaderLine = document.getElementById('loaderLine');
+
+        gsap.to(loaderLine, {
+            scaleX: 1,
+            duration: 1.5,
+            ease: 'power2.inOut',
+            onComplete: () => {
+                gsap.to(loader, {
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power2.inOut',
+                    onComplete: () => {
+                        loader.style.display = 'none';
+                        lenis.start();
+                        heroEntrance();
+                    }
+                });
+            }
+        });
+
+        lenis.stop();
+
+        // ========== HERO ENTRANCE ==========
+        function heroEntrance() {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            tl.to('#heroTitle', { opacity: 1, y: 0, duration: 1.5 })
+              .to('#heroSub', { opacity: 1, y: 0, duration: 1 }, '-=0.8')
+              .to('#heroScroll', { opacity: 1, duration: 0.8 }, '-=0.3');
+        }
+
+        // ========== NAV SCROLL ==========
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 80);
+        });
+
+        // ========== MOBILE MENU ==========
+        const mobileBtn = document.getElementById('mobileBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileBtn.addEventListener('click', () => {
+            mobileBtn.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                mobileBtn.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ========== SMOOTH ANCHOR LINKS ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (target) lenis.scrollTo(target);
+            });
+        });
+
+        // ========== QUEST PARALLAX ==========
+        gsap.to('#questBg', {
+            yPercent: -20,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '#quest',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true
+            }
+        });
+
+        gsap.to('#questText', {
+            opacity: 1, y: 0, duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '#quest',
+                start: 'top 60%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        // ========== STATS COUNT-UP ==========
+        document.querySelectorAll('.stat-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1, y: 0, duration: 0.8,
+                delay: i * 0.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '#stats',
+                    start: 'top 70%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            const numEl = item.querySelector('.stat-number');
+            const target = parseInt(numEl.dataset.target);
+
+            ScrollTrigger.create({
+                trigger: '#stats',
+                start: 'top 70%',
+                once: true,
+                onEnter: () => {
+                    gsap.to({ val: 0 }, {
+                        val: target,
+                        duration: 2,
+                        ease: 'power2.out',
+                        onUpdate: function() {
+                            numEl.textContent = Math.round(this.targets()[0].val);
+                        }
+                    });
+                }
+            });
+        });
+
+        gsap.to('#statsImg', {
+            opacity: 1, duration: 1,
+            scrollTrigger: {
+                trigger: '#statsImg',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        // ========== CULTURAL EXPERIENCE ==========
+        gsap.to('#culturalText', {
+            opacity: 1, x: 0, duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '#cultural',
+                start: 'top 60%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        gsap.to('#culturalImages', {
+            opacity: 1, x: 0, duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '#cultural',
+                start: 'top 60%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        // Image crossfade
+        const culturalImgs = document.querySelectorAll('.cultural-img');
+        let currentCImg = 0;
+        setInterval(() => {
+            culturalImgs[currentCImg].classList.remove('active');
+            currentCImg = (currentCImg + 1) % culturalImgs.length;
+            culturalImgs[currentCImg].classList.add('active');
+        }, 4000);
+
+        // ========== EXCEPTIONAL FLAVORS ==========
+        gsap.to('#flavorsLabel', {
+            opacity: 1, duration: 0.8,
+            scrollTrigger: { trigger: '.flavors-header', start: 'top 80%' }
+        });
+
+        gsap.to('#flavorsTitle', {
+            opacity: 1, y: 0, duration: 1,
+            scrollTrigger: { trigger: '.flavors-header', start: 'top 75%' }
+        });
+
+        document.querySelectorAll('.flavor-card').forEach(card => {
+            gsap.to(card, {
+                opacity: 1, x: 0, duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // ========== BOLD CRAFTSMANSHIP ==========
+        document.querySelectorAll('.craft-heading .word').forEach((word, i) => {
+            gsap.to(word, {
+                opacity: 1, y: 0, duration: 0.6,
+                delay: i * 0.12,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.craft-text',
+                    start: 'top 75%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        gsap.to('#craftBody', {
+            opacity: 1, duration: 1,
+            delay: 0.8,
+            scrollTrigger: { trigger: '.craft-text', start: 'top 75%' }
+        });
+
+        // ========== UNIQUE EXPERIENCE GRID ==========
+        gsap.to('#uniqueTitle', {
+            opacity: 1, duration: 0.8,
+            scrollTrigger: { trigger: '.unique-header', start: 'top 80%' }
+        });
+
+        gsap.to('#uniqueDesc', {
+            opacity: 1, duration: 0.8,
+            delay: 0.2,
+            scrollTrigger: { trigger: '.unique-header', start: 'top 80%' }
+        });
+
+        const gridCells = document.querySelectorAll('.grid-cell');
+        gridCells.forEach((cell, i) => {
+            const row = Math.floor(i / 7);
+            const fromX = row % 2 === 0 ? -40 : 40;
+            gsap.from(cell, {
+                x: fromX, opacity: 0,
+                duration: 0.6,
+                delay: (i % 7) * 0.08,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '#photoGrid',
+                    start: 'top 75%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // ========== EXQUISITE FLAVORS ==========
+        gsap.to('#exquisiteTitle', {
+            opacity: 1, duration: 0.8,
+            scrollTrigger: { trigger: '#exquisite', start: 'top 70%' }
+        });
+
+        gsap.to('#exquisiteSub', {
+            opacity: 1, duration: 0.8,
+            delay: 0.2,
+            scrollTrigger: { trigger: '#exquisite', start: 'top 70%' }
+        });
+
+        gsap.to('#exquisiteBtn', {
+            opacity: 1, duration: 0.8,
+            delay: 0.4,
+            scrollTrigger: { trigger: '#exquisite', start: 'top 70%' }
+        });
+
+        gsap.from('#floatingDish', {
+            scale: 0.8, opacity: 0,
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#exquisite', start: 'top 60%' }
+        });
+
+        // ========== CRAFTED TO PERFECTION ==========
+        gsap.to('.perfection-title', {
+            opacity: 1, duration: 0.8,
+            scrollTrigger: { trigger: '.perfection-header', start: 'top 80%' }
+        });
+
+        gsap.to('#perfLine', {
+            scaleX: 1, duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '.perfection-header', start: 'top 75%' }
+        });
+
+        gsap.to('.perfection-desc', {
+            opacity: 1, duration: 0.8,
+            delay: 0.3,
+            scrollTrigger: { trigger: '.perfection-header', start: 'top 75%' }
+        });
+
+        // Clip-path reveal
+        gsap.to('#perfImage', {
+            clipPath: 'inset(0% 0 0 0)',
+            duration: 1.5,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '#perfImage',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+
+        // ========== INTERACTIVE MENU ==========
+        const menuCats = document.querySelectorAll('.menu-cat-btn');
+        menuCats.forEach(btn => {
+            btn.addEventListener('click', () => {
+                menuCats.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const catId = 'cat-' + btn.dataset.cat;
+                const target = document.getElementById(catId);
+                if (target) lenis.scrollTo(target, { offset: -120 });
+            });
+        });
+
+        // Menu item stagger
+        document.querySelectorAll('.menu-item-row').forEach((row, i) => {
+            gsap.to(row, {
+                opacity: 1, y: 0, duration: 0.5,
+                delay: i * 0.05,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: row,
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // ========== TESTIMONIALS ==========
+        const slides = document.querySelectorAll('.testimonial-slide');
+        let currentSlide = 0;
+        let autoSlideTimer;
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        document.getElementById('nextTestimonial').addEventListener('click', () => {
+            nextSlide();
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(nextSlide, 4000);
+        });
+
+        document.getElementById('prevTestimonial').addEventListener('click', () => {
+            prevSlide();
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(nextSlide, 4000);
+        });
+
+        autoSlideTimer = setInterval(nextSlide, 4000);
+
+        // ========== SERVICE ==========
+        gsap.to('#serviceLabel', {
+            opacity: 1, duration: 0.8,
+            scrollTrigger: { trigger: '#service', start: 'top 60%' }
+        });
+
+        gsap.to('#serviceHeading', {
+            opacity: 1, y: 0, duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#service', start: 'top 60%' }
+        });
+
+        // ========== LOCATIONS ==========
+        document.querySelectorAll('.location-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1, y: 0, duration: 0.8,
+                delay: i * 0.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.locations-grid',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                }
+            });
+        });
+
+        // ========== GENERAL PARALLAX ON IMAGES ==========
+        gsap.utils.toArray('.craft-image img, .hero-bg').forEach(img => {
+            gsap.to(img, {
+                yPercent: -10,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: img.parentElement,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
+    })();
+    </script>
+</body>
+</html>
