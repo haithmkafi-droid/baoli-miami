@@ -85,6 +85,8 @@
             justify-content: space-between;
             z-index: 9999;
             transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+            opacity: 0;
+            transform: translateY(-20px);
         }
 
         .nav.scrolled {
@@ -188,6 +190,10 @@
             font-style: italic;
             letter-spacing: 0.15em;
             color: var(--white);
+        }
+
+        .hero-title span {
+            display: inline-block;
             opacity: 0;
             transform: translateY(40px);
         }
@@ -1340,7 +1346,9 @@
     <section class="hero" id="hero">
         <div class="hero-bg"></div>
         <div class="hero-content">
-            <h1 class="hero-title" id="heroTitle">BÂOLI</h1>
+            <h1 class="hero-title" id="heroTitle" aria-label="BÂOLI">
+                <span aria-hidden="true">B</span><span aria-hidden="true">Â</span><span aria-hidden="true">O</span><span aria-hidden="true">L</span><span aria-hidden="true">I</span>
+            </h1>
             <p class="hero-sub" id="heroSub">The Art of Celebrating Life</p>
         </div>
         <div class="hero-scroll" id="heroScroll">
@@ -1806,9 +1814,17 @@
         // ========== HERO ENTRANCE ==========
         function heroEntrance() {
             const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-            tl.to('#heroTitle', { opacity: 1, y: 0, duration: 1.5 })
-              .to('#heroSub', { opacity: 1, y: 0, duration: 1 }, '-=0.8')
-              .to('#heroScroll', { opacity: 1, duration: 0.8 }, '-=0.3');
+            tl.to('.nav', { opacity: 1, y: 0, duration: 1.2 })
+              .to('.hero-bg', { scale: 1, duration: 2, ease: 'power2.inOut' }, 0)
+              .to('#heroTitle span', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: 'power4.out'
+              }, '-=1.2')
+              .to('#heroSub', { opacity: 1, y: 0, duration: 1 }, '-=0.6')
+              .to('#heroScroll', { opacity: 1, duration: 0.8 }, '-=0.4');
         }
 
         // ========== NAV SCROLL ==========
